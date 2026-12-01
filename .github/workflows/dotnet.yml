@@ -29,16 +29,7 @@ jobs:
       run: dotnet build --no-restore
 
     - name: Test
-      run: dotnet test --no-build --report-xunit-trx --report-xunit-trx-filename test-results.trx --coverlet --coverlet-output-format cobertura --results-directory ./coverage
-
-    - name: Test Report
-      uses: dorny/test-reporter@v3
-      if: always()
-      with:
-        name: .NET Tests
-        path: "**/test-results.trx"                            
-        reporter: dotnet-trx
-        fail-on-error: true
+      run: dotnet test --no-build --report-gh --coverlet --coverlet-output-format cobertura --results-directory ./coverage
 
     - name: Code Coverage Report
       uses: irongut/CodeCoverageSummary@v1.3.0
@@ -55,12 +46,6 @@ jobs:
 
     - name: Write to Job Summary
       run: cat code-coverage-results.md >> $GITHUB_STEP_SUMMARY
-
-    - name: Publish Test Results
-      uses: EnricoMi/publish-unit-test-result-action/composite@v2
-      if: always()
-      with:
-        trx_files: "**/test-results.trx"
 
     - name: Add Coverage PR Comment
       uses: marocchino/sticky-pull-request-comment@v2
