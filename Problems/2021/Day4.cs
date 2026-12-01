@@ -31,7 +31,7 @@ public class Day4
             {
                 for (int column = 0; column < 5; column++)
                 {
-                    Squares.Add(new Square { Row = row, Column = column, Value = Int32.Parse(input[row].Split(' ', StringSplitOptions.RemoveEmptyEntries).GetValue(column).ToString())});
+                    Squares.Add(new Square { Row = row, Column = column, Value = Int32.Parse(input[row].Split(' ', StringSplitOptions.RemoveEmptyEntries)[column])});
                 }
             }
         }
@@ -70,9 +70,9 @@ public class Day4
             return null;
         }
 
-        public int? WinningSum => Squares.Where(x => !x.Picked).Sum(x => x.Value);
+        public int WinningSum => Squares.Where(x => !x.Picked).Sum(x => x.Value);
 
-        public int? WinningScore => WinningSum * WinningNumber;
+        public int WinningScore => WinningSum * WinningNumber;
     }
 
     public List<Board> Boards = new List<Board>();
@@ -112,8 +112,8 @@ public class Day4
         }
 
         
-        if (getWinningBoard) return boardWinners.FirstOrDefault().WinningScore.Value;
-        else return boardWinners.LastOrDefault().WinningScore.Value;
+        if (getWinningBoard) return boardWinners.First().WinningScore;
+        else return boardWinners.Last().WinningScore;
 
         
     }

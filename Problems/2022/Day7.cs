@@ -100,7 +100,7 @@ public class Day7
             
             if (cdArg == "..") 
             {
-                currentDir = currentDir.Parent;
+                currentDir = currentDir.Parent ?? throw new InvalidOperationException("Cannot cd .. from the root directory.");
                 // var currentFile = filesystem.GetByName(currentDir);
 
                 // var allDirectories = filesystem.Descendants().Where(x => x.IsDirectory);
